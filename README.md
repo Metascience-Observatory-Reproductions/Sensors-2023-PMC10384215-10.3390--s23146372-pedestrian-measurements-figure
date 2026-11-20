@@ -80,6 +80,16 @@ Axis units; "published" is the plotted position read from the PDF, "generated" t
 <tr><td>100</td><td>5</td><td>632.496</td><td>632.496</td><td>261.915</td><td>261.915</td></tr>
 </table>
 
+## Figure overlays
+
+Red ring: a published point the generator reproduces. Black `+` (with a white halo, because the dots are black): the generated value, at the point's own position (`python make_overlays.py`). Grey ring: a point that is not reproduced (none here).
+
+![Figure 8b: 100 of 100 points reproduced](overlays/figure_8b_overlay.png)
+Figure 8b of Jiang et al. 2023 (CC BY 4.0), with markers added.
+
+![Figure 8b, rectangle 5 close-up: 20 of 20 points reproduced](overlays/figure_8b_zoom_rectangle_5.png)
+Figure 8b of Jiang et al. 2023 (CC BY 4.0), close-up of one rectangle, with markers added.
+
 ## Supporting observations (`python checks.py`)
 
 1. The figure holds 100 plotted points in 5 rectangles, 20 per rectangle. The text of Section 4.3 speaks of "six pedestrians walking"; the figure has five rectangles.
@@ -176,6 +186,7 @@ cover the rest of the reproduction.
 | `replay.py` | regenerates the points with NumPy, writes `compare.csv`, exits non-zero on a mismatch |
 | `replay.m`, `mt19937_seed5489_state.txt` | the same recipe in MATLAB / GNU Octave |
 | `checks.py` | checks that need no generator |
+| `make_overlays.py`, `overlays/` | draws the reproduced points and generated values on Figure 8b (needs PyMuPDF, matplotlib and `sources/`) |
 | `compare.csv` | published, generated and difference for every coordinate |
 | `requirements.txt` | `numpy` |
 | `sources/` | local copy of the article PDF (gitignored) |
@@ -187,6 +198,7 @@ cover the rest of the reproduction.
 pip install -r requirements.txt
 python replay.py
 python checks.py
+python make_overlays.py
 octave --no-gui --quiet replay.m
 cd rngdetect_replay_kit && python replay.py && octave --no-gui --quiet replay.m
 ```
